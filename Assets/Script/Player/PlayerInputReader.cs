@@ -165,5 +165,6 @@ public sealed class PlayerInputReader : MonoBehaviour
     private void OnJump(InputAction.CallbackContext context)
     {
         _jumpRequested = Time.timeScale > 0f;
+        Debug.Log($"ジャンプ入力: {_jumpRequested} (Time.timeScale={Time.timeScale})", this);
     }
 }

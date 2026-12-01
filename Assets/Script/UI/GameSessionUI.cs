@@ -43,15 +43,19 @@ public sealed class GameSessionUI : MonoBehaviour
             float healthRatio = player.MaxHealth > 0
                 ? Mathf.Clamp01((float)player.CurrentHealth / player.MaxHealth)
                 : 0f;
-            _healthFill.rectTransform.anchorMax = new Vector2(healthRatio, 1f);
+            _healthFill.fillAmount = healthRatio;
         }
         if (_experienceText != null)
         {
             _experienceText.text = $"LV {player.Level}   XP {player.CurrentExperience} / {player.ExperienceToNextLevel}";
         }
+        if (_experienceFill != null)
+        {
+            _experienceFill.fillAmount = Mathf.Clamp01((float)player.CurrentExperience / player.ExperienceToNextLevel);
+        }
         if (_survivalTimeText != null)
         {
-            _survivalTimeText.text = $"TIME {FormatTime(survivalTime)}";
+            _survivalTimeText.text = $"{FormatTime(survivalTime)}";
         }
         if (_waveText != null)
         {
@@ -92,6 +96,7 @@ public sealed class GameSessionUI : MonoBehaviour
     [SerializeField] private TMP_Text _waveText;
     [SerializeField] private TMP_Text _waveRemainingText;
     [SerializeField] private TMP_Text _experienceText;
+    [SerializeField] private Image _experienceFill;
 
     [Header("ゲームオーバー")]
     [SerializeField] private GameObject _gameOverPanel;
